@@ -1,0 +1,126 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:Practica8_Clima_AnderssonBeltre.ViewModels"
+             xmlns:helpers="clr-namespace:Practica8_Clima_AnderssonBeltre.Helpers"
+             x:Class="Practica8_Clima_AnderssonBeltre.MainPage"
+             Title="App del Clima"
+             BackgroundColor="White">
+
+    <ContentPage.Resources>
+        <ResourceDictionary>
+            <helpers:StringToBoolConverter x:Key="StringToBoolConverter"/>
+        </ResourceDictionary>
+    </ContentPage.Resources>
+
+    <ContentPage.BindingContext>
+        <vm:ClimaViewModel/>
+    </ContentPage.BindingContext>
+
+    <ScrollView>
+        <StackLayout Padding="20" Spacing="20">
+            <!-- Título -->
+            <Label Text="🌤️ Consulta del Clima"
+                   FontSize="30"
+                   FontAttributes="Bold"
+                   TextColor="#0056B3"
+                   HorizontalOptions="Center"/>
+
+            <!-- Buscador -->
+            <Frame BackgroundColor="#F2F2F2" BorderColor="#CCCCCC" Padding="12" CornerRadius="10">
+                <StackLayout Spacing="10">
+                    <Entry Placeholder="Ingresa el nombre de la ciudad..."
+                           Text="{Binding CiudadBusqueda, Mode=TwoWay}"
+                           TextColor="Black"
+                           PlaceholderColor="Gray"
+                           FontSize="16"/>
+                    <Button Text="🔍 Buscar Clima"
+                            Command="{Binding BuscarClimaCommand}"
+                            BackgroundColor="#0056B3"
+                            TextColor="White"
+                            FontAttributes="Bold"
+                            CornerRadius="8"
+                            HeightRequest="45"/>
+                </StackLayout>
+            </Frame>
+
+            <!-- Indicador de carga -->
+            <ActivityIndicator IsRunning="{Binding EstaCargando}"
+                               IsVisible="{Binding EstaCargando}"
+                               Color="#D32F2F"
+                               HeightRequest="50"/>
+
+            <!-- Resultados -->
+            <Frame BackgroundColor="White"
+                   BorderColor="#0056B3"
+                   CornerRadius="15"
+                   Padding="20"
+                   IsVisible="{Binding NombreCiudad, Converter={StaticResource StringToBoolConverter}}">
+                <StackLayout Spacing="12">
+                    <!-- Ciudad -->
+                    <Label Text="{Binding NombreCiudad}"
+                           FontSize="28"
+                           FontAttributes="Bold"
+                           HorizontalOptions="Center"
+                           TextColor="#0056B3"/>
+
+                    <!-- Temperatura -->
+                    <Label Text="{Binding Temperatura}"
+                           FontSize="48"
+                           FontAttributes="Bold"
+                           TextColor="Black"
+                           HorizontalOptions="Center"/>
+
+                    <!-- Sensación térmica -->
+                    <Label Text="{Binding SensacionTermica}"
+                           FontSize="18"
+                           HorizontalOptions="Center"
+                           TextColor="Gray"/>
+
+                    <!-- Descripción -->
+                    <Label Text="{Binding Descripcion}"
+                           FontSize="20"
+                           FontAttributes="Bold"
+                           HorizontalOptions="Center"
+                           TextColor="#D32F2F"/>
+
+                    <BoxView HeightRequest="1" Color="#CCCCCC"/>
+
+                    <!-- Detalles -->
+                    <Grid ColumnDefinitions="*,*" RowSpacing="10">
+                        <Label Grid.Column="0"
+                               Text="{Binding Humedad}"
+                               TextColor="Black"
+                               HorizontalOptions="Center"
+                               FontSize="16"/>
+                        <Label Grid.Column="1"
+                               Text="{Binding VelocidadViento}"
+                               TextColor="Black"
+                               HorizontalOptions="Center"
+                               FontSize="16"/>
+                    </Grid>
+                </StackLayout>
+            </Frame>
+
+            <!-- BONUS: Historial de Búsquedas -->
+            <Label Text="📋 Historial de Búsquedas"
+                   FontSize="20"
+                   FontAttributes="Bold"
+                   TextColor="Black"
+                   Margin="0,10,0,0"/>
+
+            <Frame BackgroundColor="#F2F2F2" BorderColor="#CCCCCC" Padding="5" CornerRadius="10">
+                <ListView ItemsSource="{Binding Historial}"
+                          HeightRequest="180"
+                          SeparatorColor="#CCCCCC">
+                    <ListView.ItemTemplate>
+                        <DataTemplate>
+                            <TextCell Text="{Binding .}" TextColor="Black"/>
+                        </DataTemplate>
+                    </ListView.ItemTemplate>
+                </ListView>
+            </Frame>
+
+        </StackLayout>
+    </ScrollView>
+</ContentPage>
