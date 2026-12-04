@@ -103,8 +103,8 @@ Practica08_WeatherApp_AnderssonBeltre/
 ### Pasos
 1. Clonar el repositorio:
    ```bash
-   git clone [https://github.com/AnderssonBeltreMorillo/Practica08_WeatherApp_AnderssonBeltre.git](https://github.com/AnderssonBeltreMorillo/Practica08_WeatherApp_AnderssonBeltre.git)
-   cd Practica08_WeatherApp_AnderssonBeltre
+   git clone [https://github.com/AnderssonBeltreMorillo/AppDeClima_Practica8_AnderssonBeltre]
+   cd AppDeClima_Practica8_AnderssonBeltre
    ```
 2. Abrir la solución `.sln` en **Visual Studio 2022**.
 3. Colocar tu **API Key** de OpenWeatherMap en el servicio del clima.
